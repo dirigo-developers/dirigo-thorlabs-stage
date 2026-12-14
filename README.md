@@ -8,8 +8,12 @@
 
 
 ## Supported models
-- MLS203 via BBD102/BBD202 (BBD302 coming soon)
-- MCM3000
+- MLS203 XY stage via BBD102/BBD202 controller
+- ZFM2020/ZFM2030 objective actuator via MCM3000 controller
+- PRM1Z8 rotation stage via TDC001 (T-Cube) or KDC101 (K-Cube) controller
+
+## Coming soon
+- LPXY1 XY stage via UMC2 controller
 
 
 ## Installation
