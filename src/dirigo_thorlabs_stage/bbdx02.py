@@ -1,16 +1,16 @@
+import time
 from dataclasses import dataclass
 from functools import cached_property
-import time
 
 from dirigo import units
-from dirigo.hw_interfaces.stage import MultiAxisStage, LinearStage, StageInfo
+from dirigo.hw_interfaces.stage import LinearStage, MultiAxisStage, StageInfo
 
 from ._kinesis import (
     BrushlessAPI,
     build_device_list,
+    from_decimal,
     load_brushless_api,
     to_decimal,
-    from_decimal
 )
 
 
@@ -110,7 +110,6 @@ class BBD202Stage(BBD102Stage):
 
     Under Kinesis, BBD102 and BBD202 use the same benchtop brushless API.
     """
-    pass
 
 
 class ThorlabsLinearMotor(LinearStage):
@@ -199,7 +198,7 @@ class ThorlabsLinearMotor(LinearStage):
 
     def _move_to_device(self, position: units.Position, blocking: bool = False):
         if not isinstance(position, units.Position):
-            raise ValueError(
+            raise TypeError(
                 f"`move_to` requires a units.Position object, "
                 f"(got type: {type(position)})"
             )
@@ -218,7 +217,7 @@ class ThorlabsLinearMotor(LinearStage):
 
     def _move_velocity_device(self, velocity: units.Velocity):
         if not isinstance(velocity, units.Velocity):
-            raise ValueError("velocity must be given in units.Velocity")
+            raise TypeError("velocity must be given in units.Velocity")
 
         if velocity > 0:
             motor_direction = self._api.common.MotorDirection.Forward
@@ -258,7 +257,7 @@ class ThorlabsLinearMotor(LinearStage):
     @max_velocity.setter
     def max_velocity(self, new_velocity: units.Velocity):
         if not isinstance(new_velocity, units.Velocity):
-            raise ValueError(
+            raise TypeError(
                 f"`max_velocity` setter requires a units.Velocity object, "
                 f"(got type: {type(new_velocity)})"
             )
@@ -278,7 +277,7 @@ class ThorlabsLinearMotor(LinearStage):
     @acceleration.setter
     def acceleration(self, new_acceleration: units.Acceleration):
         if not isinstance(new_acceleration, units.Acceleration):
-            raise ValueError(
+            raise TypeError(
                 f"`acceleration` setter requires a units.Acceleration object, "
                 f"(got type: {type(new_acceleration)})"
             )
