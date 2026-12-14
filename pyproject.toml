@@ -22,7 +22,7 @@ classifiers = [
   "Topic :: System :: Hardware"
 ]
 dependencies = [
-    "dirigo",
+    "dirigo>=0.3.21",
     "pythonnet>=3.0.1", # Required to used the .NET framework (Kinesis)
     "pyserial" # For MCM3000
 ]
