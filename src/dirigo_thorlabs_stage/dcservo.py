@@ -6,12 +6,12 @@ from dirigo import units
 from dirigo.hw_interfaces.stage import RotationStage, StageInfo
 
 from ._kinesis import (
-    DCServoKind,
     DCServoAPI,
+    DCServoKind,
     build_device_list,
     connect_polling_and_enable,
-    stop_polling_disconnect_device,
     load_dcservo_api,
+    stop_polling_disconnect_device,
     to_decimal,
 )
 
@@ -205,7 +205,7 @@ class PRM1Z8(RotationStage):
         Move to a logical wrapped angle in the interval [0 deg, 360 deg).
         """
         if not isinstance(angle, units.Angle):
-            raise ValueError(
+            raise TypeError(
                 f"`move_to` requires a units.Angle object, "
                 f"(got type: {type(angle)})")
         
@@ -228,7 +228,7 @@ class PRM1Z8(RotationStage):
         Start continuous motion at the specified angular velocity.
         """
         if not isinstance(velocity, units.AngularVelocity):
-            raise ValueError(
+            raise TypeError(
                 f"`move_velocity` requires a units.AngularVelocity object, "
                 f"(got type: {type(velocity)})")
         
@@ -275,7 +275,7 @@ class PRM1Z8(RotationStage):
     @max_velocity.setter
     def max_velocity(self, value: units.AngularVelocity):
         if not isinstance(value, units.AngularVelocity):
-            raise ValueError(
+            raise TypeError(
                 f"`max_velocity` setter requires a units.AngularVelocity object, "
                 f"(got type: {type(value)})")
         
@@ -292,7 +292,7 @@ class PRM1Z8(RotationStage):
     @acceleration.setter
     def acceleration(self, value: units.AngularAcceleration):
         if not isinstance(value, units.AngularAcceleration):
-            raise ValueError(
+            raise TypeError(
                 f"`acceleration` setter requires a units.AngularAcceleration object, "
                 f"(got type: {type(value)})")
         
