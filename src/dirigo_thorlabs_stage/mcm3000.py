@@ -1,13 +1,12 @@
+import threading
+import time
 from enum import IntEnum
 from functools import cached_property
 from typing import cast
-import time
-import serial
-import threading
 
+import serial
 from dirigo import units
 from dirigo.hw_interfaces.scanner import ObjectiveZScanner
-
 
 
 class MCM3000Enums(IntEnum):
@@ -25,15 +24,15 @@ class MCM3000Controller:
     """Controller for command composition, send, and receive via Serial port."""
     def __init__(self, com_port: int, channel: int, baud_rate: int = 460800):
         if not isinstance(com_port, int):
-            raise ValueError("`com_port` must be an integer")
+            raise TypeError("`com_port` must be an integer")
         self._port = com_port
 
         if not isinstance(baud_rate, int):
-            raise ValueError("`baud_rate` must be an integer")
+            raise TypeError("`baud_rate` must be an integer")
         self._baud_rate = baud_rate
 
         if not isinstance(channel, int):
-            raise ValueError("`channel` must be an integer")
+            raise TypeError("`channel` must be an integer")
         self._channel = channel
 
         self._lock = threading.Lock()
@@ -193,5 +192,6 @@ class MCM3000(ObjectiveZScanner):
     def position_limits(self):
         return units.PositionRange('-5 mm', '5 mm')
     
-    
-
+    @position_limits.setter
+    def position_limits(self, new_value: units.PositionRange):
+        raise NotImplementedError("Setting position limits is not supported on MCM3000 device.")
